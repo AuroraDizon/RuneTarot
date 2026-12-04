@@ -282,7 +282,8 @@ select:focus-visible{outline:2px solid var(--silver-dim);outline-offset:1px}
 :root[data-face="rose"] .front{box-shadow:0 0 0 1px rgba(255,196,214,.75),0 0 22px rgba(255,170,200,.4),0 8px 20px rgba(0,0,0,.5)}
 @keyframes shine{0%{background-position:130% 0}55%,100%{background-position:-30% 0}}
 :root[data-face="holo"] .slot.sel .face,:root[data-face="rose"] .slot.sel .face{box-shadow:0 0 0 2px var(--silver),0 0 26px rgba(var(--star),.5)}
-@media (prefers-reduced-motion:reduce){.inner.img::after,.hearthglow,.sigil.beat{animation:none!important}}
+@media (prefers-reduced-motion:reduce){:root:not([data-motion="on"]) .inner.img::after,:root:not([data-motion="on"]) .hearthglow,:root:not([data-motion="on"]) .sigil.beat{animation:none!important}}
+:root[data-motion="off"] .inner.img::after,:root[data-motion="off"] .hearthglow,:root[data-motion="off"] .sigil.beat{animation:none!important}
 /* rune stones: each crystal sets the stone's surface, the carved glyph and its glow */
 :root{--st-hl:radial-gradient(circle at 32% 24%,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 22%);--st-bg:radial-gradient(circle at 35% 30%,#8e8899,#4d4757 60%,#2c2833);--st-ink:#f2eff8;--st-glow:rgba(0,0,0,0)}
 :root[data-stone="obsidian"]{--st-bg:var(--st-hl),radial-gradient(circle at 38% 32%,#4a4a56 0,#15151b 40%,#030305 75%);--st-ink:#d9d4ea;--st-glow:rgba(190,180,255,.45)}
@@ -311,9 +312,14 @@ select:focus-visible{outline:2px solid var(--silver-dim);outline-offset:1px}
 :root[data-rt-theme="gold"]{--crystal:240,205,125}
 html[data-bg="candles"] body{background:radial-gradient(ellipse 130% 55% at 50% 115%,rgba(110,55,18,.32),transparent 65%),radial-gradient(ellipse 120% 70% at 50% 0%,var(--velvet),var(--night) 70%) var(--night)}
 html[data-bg="candles"] .sigil{opacity:.06}
+html[data-bg="moon"] .sigil{opacity:.045}
+html[data-bg="moon"] header h1,html[data-bg="moon"] header p,html[data-bg="moon"] .vol{text-shadow:0 0 14px var(--night),0 0 6px var(--night),0 0 2px var(--night)}
+html[data-bg="moon"] .tag{color:var(--silver)}
+html[data-bg="moon"] .controls,html[data-bg="moon"] .detail{background:color-mix(in srgb,var(--velvet) 70%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #crystals{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 @media (max-width:640px){.controls{grid-template-columns:1fr}.draw{width:100%}}
-@media (prefers-reduced-motion:reduce){.flip{transition:none}.stone.cast-in{animation:none}}
+@media (prefers-reduced-motion:reduce){:root:not([data-motion="on"]) .flip{transition:none}:root:not([data-motion="on"]) .stone.cast-in{animation:none}}
+:root[data-motion="off"] .flip{transition:none}:root[data-motion="off"] .stone.cast-in{animation:none}
 </style>
 </head>
 <body>
@@ -344,6 +350,7 @@ html[data-bg="candles"] .sigil{opacity:.06}
         <label><span class="label">CARD FACE</span><select id="faceSel"></select></label>
         <label><span class="label">RUNE STONES</span><select id="stoneSel"></select></label>
         <label><span class="label">BACKGROUND</span><select id="bgSel"></select></label>
+        <label><span class="label">MOTION</span><select id="motionSel"></select></label>
         <label class="chk"><input type="checkbox" id="fishOpt"> Betta fish</label>
       </div>
     </details>
@@ -579,7 +586,9 @@ const runeAt=i=>i===24?WYRD:RUNES[i];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let fullOpen=LS.get("rt.fullOpen",true);
 const Look={theme:LS.get("rt.theme","violet"),back:LS.get("rt.back","dagaz"),face:LS.get("rt.face","burnt"),fish:LS.get("rt.fish",true),stone:LS.get("rt.stone","river"),bg:LS.get("rt.bg","stars")};
-function applyLook(){const r=document.documentElement;r.dataset.rtTheme=Look.theme;r.dataset.face=Look.face;r.dataset.stone=Look.stone;r.dataset.bg=Look.bg}
+const MOTION={auto:"Follow my device",on:"Always animate",off:"Keep still"};
+const motionStill=()=>{const m=LS.get("rt.motion","auto");return m==="off"||(m==="auto"&&matchMedia("(prefers-reduced-motion: reduce)").matches)};
+function applyLook(){const r=document.documentElement;r.dataset.motion=LS.get("rt.motion","auto");r.dataset.rtTheme=Look.theme;r.dataset.face=Look.face;r.dataset.stone=Look.stone;r.dataset.bg=Look.bg}
 applyLook();
 
 // card backs: one frame, a ring of the twenty-four runes, and a chosen emblem at the heart
@@ -960,6 +969,8 @@ const fill=(sel,obj,val,groups)=>{
   else el.innerHTML=Object.entries(obj).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
   el.value=val;
 };
+fill("#motionSel",MOTION,LS.get("rt.motion","auto"));
+$("#motionSel").addEventListener("change",e=>{LS.set("rt.motion",e.target.value);location.reload()});
 fill("#themeSel",THEMES,Look.theme); fill("#faceSel",FACES,Look.face); fill("#backSel",EMBLEMS,Look.back,["Runes","Sacred geometry"]);
 $("#fishOpt").checked=Look.fish;
 $("#themeSel").addEventListener("change",e=>{Look.theme=e.target.value;LS.set("rt.theme",Look.theme);applyLook();Sky.tint();Crystals.draw()});
@@ -970,11 +981,52 @@ document.addEventListener("click",e=>{const d=$("#customize");if(d.open&&!d.cont
 
 // crystal backgrounds: a cave of crystal clusters, or a geode lined all round
 const STONES={river:"River stone",obsidian:"Obsidian",amethyst:"Amethyst",rosequartz:"Rose quartz",clear:"Clear quartz",moonstone:"Moonstone",malachite:"Malachite",lapis:"Lapis lazuli",tigerseye:"Tiger's eye",carnelian:"Carnelian",labradorite:"Labradorite",jade:"Jade",bloodstone:"Bloodstone",amber:"Amber"};
-const BGS={stars:"Starry sky",cave:"Crystal cave",geode:"Geode",candles:"Candlelit vigil"};
+const BGS={stars:"Starry sky",moon:"Full moon",cave:"Crystal cave",geode:"Geode",candles:"Candlelit vigil"};
 const Crystals=(function(){
   const c=$("#crystals"), x=c.getContext("2d"); let tips=[], W=0, H=0;
   function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
+
+  let moon=null;
+  function drawMoon(m,r,dpr){
+    const wide=W>H*1.05, R=wide?m*.34:Math.min(W*.44,H*.24), cx=wide?W*.74:W*.5, cy=wide?H*.42:H*.24;
+    moon={x:cx,y:cy,r:R};
+    const tint=getComputedStyle(document.documentElement).getPropertyValue("--star").trim()||"232,228,246";
+    const g=x.createRadialGradient(cx,cy,R*.92,cx,cy,R*2.7);
+    g.addColorStop(0,`rgba(${tint},.24)`); g.addColorStop(.3,`rgba(${tint},.08)`); g.addColorStop(1,`rgba(${tint},0)`);
+    x.fillStyle=g; x.fillRect(cx-R*2.8,cy-R*2.8,R*5.6,R*5.6);
+    const S=Math.ceil(2*R*dpr), o=document.createElement("canvas"); o.width=o.height=S;
+    const y=o.getContext("2d"); y.scale(dpr,dpr);
+    y.save(); y.beginPath(); y.arc(R,R,R,0,6.283); y.clip();
+    const b=y.createRadialGradient(R*.72,R*.68,R*.05,R,R,R);
+    b.addColorStop(0,"#f6f4ec"); b.addColorStop(.6,"#dedacd"); b.addColorStop(1,"#b7b2a6");
+    y.fillStyle=b; y.fillRect(0,0,2*R,2*R);
+    [[-.35,-.38,.3],[-.12,-.2,.22],[.12,-.32,.2],[.3,-.12,.22],[.58,-.26,.13],[-.58,0,.3],[-.42,.25,.26],[.05,.12,.2],[.22,.36,.15],[-.14,.42,.12],[.4,.15,.12]].forEach(([mx,my,mr])=>{
+      for(let k=0;k<5;k++){
+        const px=R+(mx+(r()-.5)*mr*.7)*R, py=R+(my+(r()-.5)*mr*.7)*R, pr=mr*R*(.5+r()*.55);
+        const gg=y.createRadialGradient(px,py,0,px,py,pr);
+        gg.addColorStop(0,"rgba(88,90,104,.3)"); gg.addColorStop(.6,"rgba(98,98,112,.14)"); gg.addColorStop(1,"rgba(110,110,120,0)");
+        y.fillStyle=gg; y.beginPath(); y.arc(px,py,pr,0,6.283); y.fill();
+      }
+    });
+    for(let i=0;i<110;i++){
+      const a=r()*6.283, d=Math.sqrt(r())*.96, px=R+Math.cos(a)*d*R, py=R+Math.sin(a)*d*R, cr=R*(.004+Math.pow(r(),4)*.035);
+      y.fillStyle="rgba(70,70,82,.1)"; y.beginPath(); y.arc(px+cr*.18,py+cr*.18,cr,0,6.283); y.fill();
+      y.strokeStyle="rgba(255,255,250,.16)"; y.lineWidth=Math.max(.5,cr*.15); y.beginPath(); y.arc(px,py,cr,Math.PI*.9,Math.PI*1.9); y.stroke();
+    }
+    const tx=R*.88, ty=R*1.62;
+    for(let i=0;i<24;i++){const a=r()*6.283,L=R*(.25+r()*.7),gg=y.createLinearGradient(tx,ty,tx+Math.cos(a)*L,ty+Math.sin(a)*L);
+      gg.addColorStop(0,"rgba(255,255,250,.24)"); gg.addColorStop(1,"rgba(255,255,250,0)"); y.strokeStyle=gg; y.lineWidth=R*.011;
+      y.beginPath(); y.moveTo(tx,ty); y.lineTo(tx+Math.cos(a)*L,ty+Math.sin(a)*L); y.stroke()}
+    y.fillStyle="rgba(255,255,250,.65)"; y.beginPath(); y.arc(tx,ty,R*.017,0,6.283); y.fill();
+    for(let i=0;i<R*R/6;i++){y.fillStyle=r()<.5?"rgba(0,0,0,.05)":"rgba(255,255,255,.06)";y.fillRect(r()*2*R,r()*2*R,1.2,1.2)}
+    const l=y.createRadialGradient(R*.82,R*.78,R*.15,R,R,R);
+    l.addColorStop(0,"rgba(0,0,0,0)"); l.addColorStop(.72,"rgba(0,0,0,.05)"); l.addColorStop(1,"rgba(20,20,45,.38)");
+    y.fillStyle=l; y.fillRect(0,0,2*R,2*R);
+    y.restore();
+    y.strokeStyle=`rgba(${tint},.55)`; y.lineWidth=1.4; y.beginPath(); y.arc(R,R,R-.7,0,6.283); y.stroke();
+    x.save(); x.globalAlpha=.58; x.drawImage(o,cx-R,cy-R,2*R,2*R); x.restore();
+  }
   let candles=[];
   function drawCandles(r,m){
     const k=Math.max(.6,Math.min(1.3,m/800)); candles=[];
@@ -1024,10 +1076,11 @@ const Crystals=(function(){
   }
   function draw(){
     const dpr=Math.min(2,window.devicePixelRatio||1); W=innerWidth; H=innerHeight;
-    c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H); tips=[]; candles=[];
+    c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H); tips=[]; candles=[]; moon=null;
     c.hidden=Look.bg==="stars"; if(Look.bg==="stars") return;
     const col=getComputedStyle(document.documentElement).getPropertyValue("--crystal").trim()||"175,145,235", r=rng(7), m=Math.min(W,H);
     if(Look.bg==="candles"){drawCandles(r,m);return}
+    if(Look.bg==="moon"){drawMoon(m,rng(11),dpr);return}
     if(Look.bg==="cave"){
       cluster(W*.04,H+10,.45,9,m*.42,col,r); cluster(W*.96,H+10,-.5,9,m*.4,col,r);
       cluster(W*.5,H+20,0,5,m*.2,col,r); cluster(W*.25,H+16,.15,4,m*.16,col,r); cluster(W*.75,H+16,-.1,4,m*.17,col,r);
@@ -1041,7 +1094,7 @@ const Crystals=(function(){
     }
   }
   addEventListener("resize",draw);
-  return {draw,tips:()=>tips,candles:()=>candles};
+  return {draw,tips:()=>tips,candles:()=>candles,moon:()=>moon};
 })();
 Crystals.draw();
 fill("#stoneSel",STONES,Look.stone); fill("#bgSel",BGS,Look.bg);
@@ -1050,7 +1103,7 @@ $("#bgSel").addEventListener("change",e=>{Look.bg=e.target.value;LS.set("rt.bg",
 
 // the sky: glowing stars, embers when the hearth burns, rain when it rains
 const Sky=(function(){
-  const c=$("#sky"), x=c.getContext("2d"), still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const c=$("#sky"), x=c.getContext("2d"), still=motionStill();
   let st=[],W=0,H=0,col="232,228,246",embers=[],drops=[],glints=[];
   const sprite=document.createElement("canvas"); sprite.width=sprite.height=64;
   const warm=document.createElement("canvas"); warm.width=warm.height=64;
@@ -1078,7 +1131,18 @@ const Sky=(function(){
       x.globalAlpha=Math.min(1,a+.2); x.fillStyle=s.warm?"#fff0cc":"#ffffff"; x.beginPath(); x.arc(s.x,s.y,s.r*.55,0,6.283); x.fill();
       if(s.r>2){x.globalAlpha=a*.55; x.fillStyle=`rgb(${col})`; const L=s.r*(7+3*tw); x.fillRect(s.x-L,s.y-.5,L*2,1); x.fillRect(s.x-.5,s.y-L,1,L*2)}
     }
-    const cl=Crystals.candles(), ts=t/1000;
+    const ts=t/1000, mo=Crystals.moon();
+    if(mo&&!still){
+      x.globalCompositeOperation="source-over";
+      for(let k=0;k<3;k++){
+        const span=mo.r*5, px=mo.x-mo.r*2.5+((ts*(6+k*3)+k*span*.37)%span), py=mo.y+(k-1)*mo.r*.5+Math.sin(ts*.05+k)*mo.r*.08;
+        x.save(); x.translate(px,py); x.scale(3.2,.55);
+        const cg=x.createRadialGradient(0,0,0,0,0,mo.r*.42); cg.addColorStop(0,"rgba(205,205,225,.13)"); cg.addColorStop(1,"rgba(205,205,225,0)");
+        x.fillStyle=cg; x.beginPath(); x.arc(0,0,mo.r*.42,0,6.283); x.fill(); x.restore();
+      }
+      x.globalCompositeOperation="lighter";
+    }
+    const cl=Crystals.candles();
     for(const cd of cl){
       const f=1+.12*Math.sin(ts*9+cd.ph)+.07*Math.sin(ts*23+cd.ph*2)+.05*Math.sin(ts*3.1+cd.ph);
       const h=cd.w*1.25*f, fw=cd.w*.3, sw=Math.sin(ts*2.7+cd.ph)*cd.w*.08+Math.sin(ts*11+cd.ph)*cd.w*.025, y=cd.y+2, cx=cd.x;
@@ -1120,7 +1184,7 @@ const Sky=(function(){
 
 // two betta fish, one yin and one yang, curious about the cards
 const Fish=(function(){
-  const cv=$("#fish"), fc=cv.getContext("2d"), still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cv=$("#fish"), fc=cv.getContext("2d"), still=motionStill();
   let W=0,H=0,dpr=1,on=Look.fish,last=0,raf=0;
   const SPECS=[
     {yin:false, body:["#fdfbff","#e2dcff","#a9b8f0"], fins:["245,243,255","200,190,255","150,215,255"], glow:"rgba(225,232,255,.95)", rim:"rgba(255,255,255,.7)", ray:"rgba(255,255,255,.2)", eye:"rgba(40,30,90,.9)", dot:"rgba(20,14,40,.85)", mote:"235,240,255"},
