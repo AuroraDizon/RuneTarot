@@ -3,19 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RuneTarot</title>
 <meta name="description" content="RuneTarot: draw from the Rider-Waite-Smith tarot and cast an Elder Futhark rune to clarify each card. Free, private, and kept on your own device.">
 <meta name="theme-color" content="#130e1b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RuneTarot">
 <meta property="og:title" content="RuneTarot">
 <meta property="og:description" content="Tarot spreads with a clarifying rune for every card.">
-<meta property="og:image" content="icon.png">
+<meta property="og:image" content="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<title>RuneTarot</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English+SC&family=Noto+Sans+Runic&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&family=Noto+Serif+Hebrew&display=swap">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-body{margin:0}img{max-width:100%}
+body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/eb-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/eb-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/eb-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/im-fell-english-sc-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans Runic';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/noto-sans-runic-runic-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans Symbols';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/noto-sans-symbols-symbols-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans Symbols 2';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/noto-sans-symbols-2-symbols-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Noto Serif Hebrew';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/noto-serif-hebrew-hebrew-400-normal.woff2) format('woff2')}
 
 /* Layout: a reading table. Controls along the top, the spread laid on violet velvet, the reading open beside it like a grimoire page. Single dark look by design. */
 :root{
@@ -203,7 +214,10 @@ button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 .jactions{display:flex;gap:8px;flex-wrap:wrap}
 .danger{border-color:#6b3040;color:#e3b6bf}
 .danger:hover{border-color:#a04a5e;color:#f3d3da}
-.jfoot{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.jfoot{padding:12px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.jio{display:flex;flex-wrap:wrap;gap:8px}
+.jio .danger{margin-left:auto}
+.jmsg{margin:0;font-size:15px;color:var(--silver);min-height:1.4em}
 .empty{color:var(--silver-dim);font-style:italic;margin:18px 0 0}
 .credit{position:relative;z-index:1;text-align:center;color:var(--silver-dim);font-size:14px;font-style:italic;padding:0 max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px));text-wrap:balance}
 
@@ -393,8 +407,13 @@ html[data-bg="candles"] .sigil{opacity:.06}
   </div>
   <ol class="jlist" id="jlist"></ol>
   <div class="jfoot">
-    <span class="muted" id="jCount"></span>
-    <button type="button" class="ghost danger" id="clearHist">Clear all</button>
+    <div class="jio">
+      <button type="button" class="ghost" id="jExport">Export journal</button>
+      <button type="button" class="ghost" id="jImportBtn">Import journal</button>
+      <input type="file" id="jImport" accept=".json,application/json" hidden>
+      <button type="button" class="ghost danger" id="clearHist">Clear all</button>
+    </div>
+    <p class="jmsg" id="jMsg" aria-live="polite"><span class="muted" id="jCount"></span></p>
   </div>
 </aside>
 
@@ -743,7 +762,7 @@ $("#detail").addEventListener("toggle",e=>{if(e.target.matches("details.fullread
 // journal (kept on this device)
 const KEY="runetarot.history.v1";
 const loadH=()=>LS.get(KEY,[])||[];
-const storeH=h=>LS.set(KEY,h.slice(0,300));
+const storeH=h=>LS.set(KEY,h.slice(0,1000));
 let savedTimer;
 function save(){
   if(!S.cards.some(x=>x.up)&&!S.notes) return;
@@ -761,7 +780,7 @@ function updateEntry(id,patch){
 function whenOf(id){const d=new Date(id);return d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"})+" · "+d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}
 function renderJournal(){
   const h=loadH(), ol=$("#jlist");
-  $("#jCount").textContent=h.length?(h.length+(h.length===1?" reading":" readings")):"";
+  {const jc=$("#jCount"); if(jc) jc.textContent=h.length?(h.length+(h.length===1?" reading":" readings")):"";}
   $("#clearHist").hidden=!h.length;
   if(!h.length){ol.innerHTML=`<li class="empty">Readings you turn over are kept here, on this device. You can rename a reading, add notes, open it again, or delete it.</li>`;return}
   ol.innerHTML=h.map(x=>{
@@ -803,6 +822,38 @@ $("#jlist").addEventListener("click",e=>{
     if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Delete for good?";setTimeout(()=>{if(b.isConnected){b.dataset.armed="";b.textContent="Delete"}},3500);return}
     storeH(loadH().filter(x=>x.id!==id)); renderJournal();
   }
+});
+// export and import: the journal as a .json file the reader keeps
+let jMsgTimer;
+function jMsg(t){const m=$("#jMsg");m.textContent=t;clearTimeout(jMsgTimer);jMsgTimer=setTimeout(()=>{m.innerHTML='<span class="muted" id="jCount"></span>';renderJournal()},6000)}
+$("#jExport").addEventListener("click",()=>{
+  const h=loadH(); if(!h.length){jMsg("There are no readings to export yet.");return}
+  const text=JSON.stringify({app:"RuneTarot",format:1,exported:new Date().toISOString(),readings:h},null,1);
+  const name="RuneTarot-journal-"+new Date().toLocaleDateString("en-CA")+".json", nr=h.length+(h.length===1?" reading":" readings");
+  if(window.RTNative&&window.RTNative.saveFile){const where=window.RTNative.saveFile(name,text);jMsg(where?("Saved "+nr+" to "+where):"The journal couldn't be saved on this device.");return}
+  try{
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type:"application/json"})); a.download=name;
+    document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+    jMsg("Saved "+nr+" as "+name+".");
+  }catch(e){jMsg("This window can't save files. Open RuneTarot in your browser or app to export.")}
+});
+$("#jImportBtn").addEventListener("click",()=>$("#jImport").click());
+$("#jImport").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=""; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    let data; try{data=JSON.parse(rd.result)}catch(err){jMsg("That file isn't a RuneTarot journal.");return}
+    const list=Array.isArray(data)?data:(data&&Array.isArray(data.readings)?data.readings:null);
+    if(!list){jMsg("That file isn't a RuneTarot journal.");return}
+    const okCard=c=>c&&Number.isInteger(c.c)&&c.c>=0&&c.c<DECK.length&&(!c.rune||(Number.isInteger(c.rune.i)&&c.rune.i>=0&&c.rune.i<=24));
+    const clean=list.filter(x=>x&&Number.isFinite(+x.id)&&SPREADS[x.spread]&&Array.isArray(x.cards)&&x.cards.every(okCard))
+      .map(x=>({id:+x.id,spread:x.spread,question:String(x.question||"").slice(0,500),notes:String(x.notes||"").slice(0,20000),cards:x.cards.map(c=>({c:c.c,rev:!!c.rev,up:c.up!==false,rune:c.rune?{i:c.rune.i,merk:!!c.rune.merk}:null}))}));
+    const h=loadH(), have=new Set(h.map(x=>x.id)), add=clean.filter(x=>!have.has(x.id));
+    storeH([...h,...add].sort((a,b)=>b.id-a.id)); renderJournal();
+    const skipped=clean.length-add.length, bad=list.length-clean.length;
+    jMsg(`Added ${add.length} reading${add.length===1?"":"s"}`+(skipped?`, ${skipped} already in your journal`:"")+(bad?`, ${bad} couldn't be read`:"")+".");
+  };
+  rd.readAsText(f);
 });
 let clearArmed=false;
 $("#clearHist").addEventListener("click",e=>{
@@ -1175,6 +1226,8 @@ const Fish=(function(){
 draw();
 })();
 </script>
+
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 
 </body>
 </html>
