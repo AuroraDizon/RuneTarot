@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English+SC&family=Noto+Sans+Runic&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&family=Noto+Serif+Hebrew&display=swap">
 <style>
-body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+body{margin:0}img{max-width:100%}
 
 /* Layout: a reading table. Controls along the top, the spread laid on violet velvet, the reading open beside it like a grimoire page. Single dark look by design. */
 :root{
@@ -106,6 +106,7 @@ button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 .sigil *{fill:none;stroke:var(--silver);stroke-width:1.4}
 .sigil text{fill:var(--silver);stroke:none;font-family:"Noto Serif Hebrew","Times New Roman",serif}
 .wrap{position:relative;z-index:1}
+.credit{position:relative;z-index:1}
 
 /* toolbar */
 .toolbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;align-items:center;margin-bottom:6px}
@@ -206,6 +207,66 @@ button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 .empty{color:var(--silver-dim);font-style:italic;margin:18px 0 0}
 .credit{position:relative;z-index:1;text-align:center;color:var(--silver-dim);font-size:14px;font-style:italic;padding:0 max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px));text-wrap:balance}
 
+[hidden]{display:none!important}
+/* themes: every color comes from these tokens */
+:root{--back-a:#3d2c55;--back-b:#2a1f38;--back-c:#140d1e;--star:232,228,246}
+:root[data-rt-theme="rose"]{--night:#1a0f16;--velvet:#26161f;--velvet-2:#3a2230;--line:#5c3a4c;--silver:#f2d4df;--silver-dim:#c497aa;--white:#fff3f7;--back-a:#6a3550;--back-b:#3a2230;--back-c:#1a0c14;--star:255,214,228}
+:root[data-rt-theme="ocean"]{--night:#08131c;--velvet:#0e1e2a;--velvet-2:#15303f;--line:#2a4a5c;--silver:#cfe6ee;--silver-dim:#8fb0bd;--white:#eef8fb;--back-a:#1f4b60;--back-b:#15303f;--back-c:#06121a;--star:208,240,255}
+:root[data-rt-theme="emerald"]{--night:#0b140f;--velvet:#122019;--velvet-2:#1b3125;--line:#34503f;--silver:#dfe9d4;--silver-dim:#9fb59a;--white:#f3f7ec;--back-a:#2c5a3e;--back-b:#1b3125;--back-c:#08120c;--star:244,236,200}
+:root[data-rt-theme="blood"]{--night:#140709;--velvet:#210d10;--velvet-2:#341318;--line:#5a2328;--silver:#efd6d6;--silver-dim:#b88d8f;--white:#fff2f1;--back-a:#6b1a22;--back-b:#341318;--back-c:#12050a;--star:255,210,200}
+:root[data-rt-theme="obsidian"]{--night:#0a0a0c;--velvet:#141418;--velvet-2:#1f1f25;--line:#3a3a44;--silver:#e4e4ec;--silver-dim:#a2a2ae;--white:#fafafc;--back-a:#34343e;--back-b:#1f1f25;--back-c:#09090b;--star:255,255,255}
+:root[data-rt-theme="gold"]{--night:#120f0a;--velvet:#1d1810;--velvet-2:#2c2416;--line:#574629;--silver:#ecd9a8;--silver-dim:#b9a271;--white:#fbf3dd;--back-a:#5a4520;--back-b:#2c2416;--back-c:#0f0c06;--star:255,233,176}
+.back{background:radial-gradient(ellipse at 50% 50%,var(--back-a) 0,var(--back-b) 42%,var(--back-c) 100%)!important}
+.back .el{fill:none;stroke:var(--silver);stroke-width:1.3}
+.back .el2{fill:none;stroke:var(--silver-dim);stroke-width:.7}
+.back .ef{fill:var(--silver)}
+.back .eh{fill:var(--back-b)}
+.back .heb{font-family:"Noto Serif Hebrew","Times New Roman",serif;font-size:22px;fill:var(--silver)}
+.back .emb{filter:drop-shadow(0 0 5px rgba(var(--star),.45))}
+
+#fish{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:.92}
+.hearthglow{position:fixed;left:0;right:0;bottom:0;height:42vh;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 100% at 50% 100%,rgba(255,130,40,.28),rgba(255,90,20,.1) 45%,transparent 75%);animation:flick 2.3s ease-in-out infinite alternate}
+@keyframes flick{0%{opacity:.75}30%{opacity:1}55%{opacity:.82}80%{opacity:.95}100%{opacity:.7}}
+.sigil.beat{animation:beat .6s ease-out}
+@keyframes beat{0%{opacity:.085}12%{opacity:.2}30%{opacity:.1}42%{opacity:.16}100%{opacity:.085}}
+
+.custom{position:relative}
+.custom summary{list-style:none}
+.custom summary::-webkit-details-marker{display:none}
+.cpanel{position:absolute;right:0;top:calc(100% + 8px);z-index:15;background:var(--night);border:1px solid var(--line);border-radius:4px;padding:16px;display:grid;gap:12px;width:min(300px,calc(100vw - 32px));box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.cpanel label{display:flex;flex-direction:column;gap:4px}
+.cpanel .chk{flex-direction:row;align-items:center;gap:8px;cursor:pointer}
+.cpanel .chk input{accent-color:var(--silver);width:18px;height:18px}
+select{font:inherit;font-size:17px;color:var(--white);background:var(--night);border:1px solid var(--line);border-radius:3px;padding:6px 10px;max-width:100%}
+select:focus-visible{outline:2px solid var(--silver-dim);outline-offset:1px}
+.spfield{display:flex;flex-direction:column;gap:6px;min-width:0;max-width:420px}
+.spdesc{margin:0;font-size:15px;font-style:italic;color:var(--silver-dim)}
+
+/* spreads */
+.spread.n4,.spread.n5,.spread.n6,.spread.n7{--cw:clamp(78px,16vw,124px)}
+.spread.year{display:grid;grid-template-columns:repeat(6,var(--cw));justify-content:center;gap:14px;--cw:clamp(66px,9.5vw,100px)}
+.spread.five{display:grid;grid-template-columns:repeat(3,var(--cw));grid-template-areas:". p5 ." "p2 p1 p3" ". p4 .";justify-content:center;gap:12px 18px}
+.five .p1{grid-area:p1}.five .p2{grid-area:p2}.five .p3{grid-area:p3}.five .p4{grid-area:p4}.five .p5{grid-area:p5}
+.spread.paths{display:grid;grid-template-columns:repeat(3,var(--cw));grid-template-areas:"p1 . p3" "p2 . p4" ". p5 .";justify-content:center;gap:12px 18px}
+.paths .p1{grid-area:p1}.paths .p2{grid-area:p2}.paths .p3{grid-area:p3}.paths .p4{grid-area:p4}.paths .p5{grid-area:p5}
+.spread.shoe{flex-wrap:nowrap;gap:12px;align-items:flex-start;--cw:clamp(70px,9vw,108px)}
+.shoe .p2,.shoe .p6{margin-top:calc(var(--cw)*.45)}.shoe .p3,.shoe .p5{margin-top:calc(var(--cw)*.8)}.shoe .p4{margin-top:calc(var(--cw)*.95)}
+@media (max-width:900px){.spread.year{grid-template-columns:repeat(4,var(--cw));--cw:clamp(64px,19vw,100px)}.spread.shoe{flex-wrap:wrap}.shoe .slot{margin-top:0!important}}
+@media (max-width:560px){.spread.year{grid-template-columns:repeat(3,var(--cw));--cw:27vw}}
+
+/* card faces */
+.inner.img::before,.inner.img::after{content:"";position:absolute;inset:0;pointer-events:none}
+:root[data-face="holo"] .inner.img::after{background:linear-gradient(115deg,transparent 12%,rgba(255,70,200,.42) 28%,rgba(70,230,255,.42) 40%,rgba(255,245,110,.38) 52%,rgba(150,110,255,.42) 64%,rgba(70,255,190,.3) 74%,transparent 88%);background-size:260% 260%;mix-blend-mode:color-dodge;animation:holo 5s ease-in-out infinite alternate}
+:root[data-face="holo"] .inner.img::before{background-image:radial-gradient(rgba(255,255,255,.9) .6px,transparent 1.2px),repeating-linear-gradient(60deg,rgba(255,255,255,.08) 0 2px,transparent 2px 6px);background-size:6px 6px,auto;mix-blend-mode:overlay;opacity:.5}
+:root[data-face="holo"] .front{box-shadow:0 0 0 1px rgba(210,230,255,.55),0 0 22px rgba(170,200,255,.3),0 8px 20px rgba(0,0,0,.55)}
+@keyframes holo{0%{background-position:0% 20%}100%{background-position:100% 80%}}
+:root[data-face="rose"] .inner.img img,:root[data-face="rose"] .dimg img{filter:sepia(.22) saturate(.9) hue-rotate(-16deg) brightness(1.05)}
+:root[data-face="rose"] .inner.img::before{background:linear-gradient(160deg,rgba(247,170,198,.42),rgba(255,222,234,.12) 48%,rgba(214,130,166,.42)),conic-gradient(from 30deg at 30% 35%,rgba(255,255,255,.18),transparent 12%,rgba(255,255,255,.12) 30%,transparent 45%,rgba(255,255,255,.16) 62%,transparent 80%);mix-blend-mode:screen}
+:root[data-face="rose"] .inner.img::after{background:linear-gradient(120deg,transparent 38%,rgba(255,255,255,.7) 48%,rgba(255,220,235,.35) 52%,transparent 62%);background-size:320% 100%;mix-blend-mode:screen;animation:shine 4.8s ease-in-out infinite}
+:root[data-face="rose"] .front{box-shadow:0 0 0 1px rgba(255,196,214,.75),0 0 22px rgba(255,170,200,.4),0 8px 20px rgba(0,0,0,.5)}
+@keyframes shine{0%{background-position:130% 0}55%,100%{background-position:-30% 0}}
+:root[data-face="holo"] .slot.sel .face,:root[data-face="rose"] .slot.sel .face{box-shadow:0 0 0 2px var(--silver),0 0 26px rgba(var(--star),.5)}
+@media (prefers-reduced-motion:reduce){.inner.img::after,.hearthglow,.sigil.beat{animation:none!important}}
 @media (max-width:640px){.controls{grid-template-columns:1fr}.draw{width:100%}}
 @media (prefers-reduced-motion:reduce){.flip{transition:none}.stone.cast-in{animation:none}}
 </style>
@@ -224,11 +285,24 @@ button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
   <text x="88" y="164" font-size="30" text-anchor="middle" dominant-baseline="central">ה</text>
   <circle cx="200" cy="84" r="5"/>
 </svg>
+<canvas id="fish" aria-hidden="true"></canvas>
+<div class="hearthglow" id="hearthGlow" hidden></div>
 <div class="wrap">
   <div class="toolbar">
     <button type="button" class="tool" id="journalBtn" aria-haspopup="dialog">Journal</button>
-    <button type="button" class="tool" id="fireBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg><span id="fireLabel">Hearth off</span></button>
-    <label class="vol" for="fireVol">Volume <input type="range" id="fireVol" min="0" max="100" value="55"></label>
+    <details class="custom" id="customize">
+      <summary class="tool">Customize</summary>
+      <div class="cpanel">
+        <label><span class="label">THEME</span><select id="themeSel"></select></label>
+        <label><span class="label">CARD BACK</span><select id="backSel"></select></label>
+        <label><span class="label">CARD FACE</span><select id="faceSel"></select></label>
+        <label class="chk"><input type="checkbox" id="fishOpt"> Betta fish</label>
+      </div>
+    </details>
+    <button type="button" class="tool amb" data-amb="fire" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg>Hearth</button>
+    <button type="button" class="tool amb" data-amb="rain" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3l-2 5h2zM13 3l-2 5h2zM19 3l-2 5h2zM10 11l-2 5h2zM16 11l-2 5h2zM7 18l-2 4h2zM13 18l-2 4h2zM19 18l-2 4h2z"/></svg>Rain</button>
+    <button type="button" class="tool amb" data-amb="heart" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>Heartbeat</button>
+    <label class="vol" for="ambVol">Volume <input type="range" id="ambVol" min="0" max="100" value="55"></label>
   </div>
   <header>
     <h1>RuneTarot</h1>
@@ -242,14 +316,11 @@ button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
       <textarea id="question" rows="2" placeholder="What do I need to know about…"></textarea>
     </div>
     <div class="opts">
-      <fieldset class="seg">
-        <legend>SPREAD</legend>
-        <div class="segrow">
-          <input type="radio" name="spread" id="sp-one" value="one"><label for="sp-one">One card</label>
-          <input type="radio" name="spread" id="sp-three" value="three" checked><label for="sp-three">Past · Present · Future</label>
-          <input type="radio" name="spread" id="sp-cross" value="cross"><label for="sp-cross">Celtic Cross</label>
-        </div>
-      </fieldset>
+      <div class="spfield">
+        <label class="label" for="spreadSel">SPREAD</label>
+        <select id="spreadSel"></select>
+        <p class="spdesc" id="spreadDesc"></p>
+      </div>
       <div class="toggles">
         <label><input type="checkbox" id="optRev"> Card reversals</label>
         <label><input type="checkbox" id="optMerk"> Rune reversals</label>
@@ -302,7 +373,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const T="︎";
 // Rider-Waite-Smith card images (1909, Pamela Colman Smith), aged and edge-burnt. The offline build embeds them in window.RT_IMAGES.
 const IMAGE_DIR="cards/";
-const imgSrc=id=>(window.RT_IMAGES&&window.RT_IMAGES[id])||(IMAGE_DIR+id+".jpg");
+const imgSrc=id=>Look.face==="burnt"?((window.RT_IMAGES&&window.RT_IMAGES[id])||(IMAGE_DIR+id+".jpg")):((window.RT_IMAGES_CLEAN&&window.RT_IMAGES_CLEAN[id])||("cards-clean/"+id+".jpg"));
 
 const ROMAN=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
 const MAJ=[
@@ -434,32 +505,73 @@ const RUNES=[
 ];
 const WYRD=["","Wyrd","the blank rune · fate","The unknowable. Fate has not decided; the choice is still open.",null,"what is not yet written"];
 
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const SPREADS={
- one:{label:"One card",pos:["The heart of it"]},
- three:{label:"Past · Present · Future",pos:["Past","Present","Future"]},
- cross:{label:"Celtic Cross",pos:["Present","Challenge","Foundation","Recent past","Crown","Near future","Self","Surroundings","Hopes and fears","Outcome"]}
+ one:{label:"One card",layout:"one",desc:"A single card for the heart of the matter.",pos:["The heart of it"]},
+ three:{label:"Past · Present · Future",layout:"row",desc:"Where this came from, where it stands, where it is heading.",pos:["Past","Present","Future"]},
+ sao:{label:"Situation · Action · Outcome",layout:"row",desc:"What is happening, what to do about it, and where that leads.",pos:["Situation","Action","Outcome"]},
+ mbs:{label:"Mind · Body · Spirit",layout:"row",desc:"A check-in on the three parts of you.",pos:["Mind","Body","Spirit"]},
+ ytc:{label:"You · Them · The Bond",layout:"row",desc:"Two people and what lives between them.",pos:["You","Them","The bond"]},
+ five:{label:"Five-card Cross",layout:"five",desc:"The present, flanked by past and future, with the root below and the potential above.",pos:["Present","Past","Future","Root cause","Potential"]},
+ paths:{label:"Two Paths",layout:"paths",desc:"For a decision: each path and where it leads, and what you need to know.",pos:["Path one","Where it leads","Path two","Where it leads","What you need to know"]},
+ rel:{label:"Relationship",layout:"row",desc:"Six cards on a bond between two people.",pos:["You","Them","What draws you together","What pulls you apart","Where it stands","Where it is heading"]},
+ shoe:{label:"Horseshoe",layout:"shoe",desc:"Seven cards in an arc for a situation with many moving parts.",pos:["Past","Present","Hidden influences","Obstacles","Those around you","Best course of action","Likely outcome"]},
+ cross:{label:"Celtic Cross",layout:"cross",desc:"The classic ten-card reading.",pos:["Present","Challenge","Foundation","Recent past","Crown","Near future","Self","Surroundings","Hopes and fears","Outcome"]},
+ year:{label:"Year Ahead",layout:"year",desc:"One card for each of the next twelve months.",posFn:id=>{const m=new Date(id).getMonth();return MONTHS.map((_,i)=>MONTHS[(m+i)%12])}}
 };
+const SPREAD_GROUPS=[["Quick",["one","three","sao","mbs","ytc"]],["Deeper",["five","paths","rel","shoe"]],["Full",["cross","year"]]];
+const spreadDef=k=>SPREADS[k]||SPREADS.three;
+const posOf=(k,id)=>{const d=spreadDef(k);return d.pos||d.posFn(id)};
 const runeAt=i=>i===24?WYRD:RUNES[i];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let fullOpen=LS.get("rt.fullOpen",true);
+const Look={theme:LS.get("rt.theme","violet"),back:LS.get("rt.back","dagaz"),face:LS.get("rt.face","burnt"),fish:LS.get("rt.fish",true)};
+function applyLook(){const r=document.documentElement;r.dataset.rtTheme=Look.theme;r.dataset.face=Look.face}
+applyLook();
 
-// card back: double frame, corner flourishes, a ring of the twenty-four runes around Dagaz
-const BACK=(()=>{
+// card backs: one frame, a ring of the twenty-four runes, and a chosen emblem at the heart
+const ptsOn=(n,r,off=-90)=>Array.from({length:n},(_,i)=>{const a=(off+i*360/n)*Math.PI/180;return[+(r*Math.cos(a)).toFixed(2),+(r*Math.sin(a)).toFixed(2)]});
+const circ=(x,y,r,c="el")=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+const runeEmb=g=>`<text class="dagaz" x="0" y="3" text-anchor="middle" dominant-baseline="central">${g}</text>`;
+const EMBLEMS={
+ dagaz:["Dagaz · dawn","Runes",()=>runeEmb("ᛞ")],
+ algiz:["Algiz · protection","Runes",()=>runeEmb("ᛉ")],
+ sowilo:["Sowilo · sun","Runes",()=>runeEmb("ᛊ")],
+ kenaz:["Kenaz · torch","Runes",()=>runeEmb("ᚲ")],
+ tiwaz:["Tiwaz · justice","Runes",()=>runeEmb("ᛏ")],
+ berkano:["Berkano · growth","Runes",()=>runeEmb("ᛒ")],
+ ingwaz:["Ingwaz · seed","Runes",()=>runeEmb("ᛜ")],
+ othala:["Othala · home","Runes",()=>runeEmb("ᛟ")],
+ tetra:["Tetragrammaton star","Sacred geometry",()=>{const p=ptsOn(5,66);return circ(0,0,70)+`<path class="el" d="M${p[0]}L${p[2]}L${p[4]}L${p[1]}L${p[3]}Z"/>`+circ(0,0,25,"el2")+`<text class="heb" x="0" y="2" text-anchor="middle" dominant-baseline="central">אדם</text>`}],
+ flower:["Flower of Life","Sacred geometry",()=>{let s=circ(0,0,20);ptsOn(6,20,0).forEach(([x,y])=>s+=circ(x,y,20));ptsOn(6,40,0).forEach(([x,y])=>s+=circ(x,y,20));ptsOn(6,34.64,30).forEach(([x,y])=>s+=circ(x,y,20));return s+circ(0,0,60)+circ(0,0,63,"el2")}],
+ seed:["Seed of Life","Sacred geometry",()=>{let s=circ(0,0,26);ptsOn(6,26,0).forEach(([x,y])=>s+=circ(x,y,26));return s+circ(0,0,52)+circ(0,0,56,"el2")}],
+ metatron:["Metatron's Cube","Sacred geometry",()=>{const c=[[0,0],...ptsOn(6,30),...ptsOn(6,60)];let s="";for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)s+=`M${c[i]}L${c[j]}`;return `<path class="el2" d="${s}"/>`+c.map(([x,y])=>circ(x,y,10)).join("")}],
+ hexagram:["Hexagram","Sacred geometry",()=>{const p=ptsOn(6,62);return circ(0,0,66)+`<path class="el" d="M${p[0]}L${p[2]}L${p[4]}ZM${p[1]}L${p[3]}L${p[5]}Z"/>`+circ(0,0,31,"el2")}],
+ vesica:["Vesica Piscis","Sacred geometry",()=>circ(-22,0,44)+circ(22,0,44)+circ(0,0,66,"el2")+`<path class="el2" d="M0 -38V38M-66 0H66"/>`],
+ triquetra:["Triquetra","Sacred geometry",()=>{let s="";[0,120,240].forEach(a=>s+=`<path class="el" transform="rotate(${a})" d="M0 0A40 40 0 0 1 0 -62A40 40 0 0 1 0 0Z"/>`);return s+circ(0,0,36)+circ(0,0,66,"el2")}],
+ moon:["Triple Moon","Sacred geometry",()=>circ(0,0,24)+`<path class="el" d="M-36 -24A24 24 0 1 0 -36 24A18 24 0 1 1 -36 -24ZM36 -24A24 24 0 1 1 36 24A18 24 0 1 0 36 -24Z"/>`+circ(0,0,66,"el2")],
+ compass:["Compass Star","Sacred geometry",()=>{const o=ptsOn(16,1);const d=o.map(([x,y],i)=>{const r=i%2?16:(i%4?44:66);return[+(x*r).toFixed(2),+(y*r).toFixed(2)]});return `<path class="el" d="M${d.join("L")}Z"/>`+circ(0,0,66,"el2")+circ(0,0,8)}],
+ yinyang:["Yin and Yang","Sacred geometry",()=>`<circle class="el" r="60"/><path class="ef" d="M0 -60A30 30 0 0 1 0 0A30 30 0 0 0 0 60A60 60 0 0 1 0 -60Z"/><circle class="ef" cy="30" r="8"/><circle class="eh" cy="-30" r="8"/>`]
+};
+const backCache={};
+function backSVG(key){
+  if(!EMBLEMS[key]) key="dagaz";
+  if(backCache[key]) return backCache[key];
   const cx=150,cy=263;let ring="";
   RUNES.forEach((r,i)=>{ring+=`<text class="ring" x="${cx}" y="${cy-88}" text-anchor="middle" dominant-baseline="central" transform="rotate(${i*15} ${cx} ${cy})">${r[0]}</text>`});
   const corner=`<path class="ln2" d="M26 64Q26 26 64 26"/><path class="ln2" d="M33 80Q33 33 80 33"/><path class="fl" d="M31 31l5-5 5 5-5 5z"/><circle class="fl" cx="68" cy="26" r="1.8"/><circle class="fl" cx="26" cy="68" r="1.8"/><circle class="fl" cx="84" cy="33" r="1.2"/><circle class="fl" cx="33" cy="84" r="1.2"/>`;
   const sp=(x,y,s)=>`<path class="spark" d="M${x} ${y-s}Q${x} ${y} ${x+s} ${y}Q${x} ${y} ${x} ${y+s}Q${x} ${y} ${x-s} ${y}Q${x} ${y} ${x} ${y-s}Z"/>`;
-  return `<svg viewBox="0 0 300 527" aria-hidden="true">
+  return backCache[key]=`<svg viewBox="0 0 300 527" aria-hidden="true">
     <rect class="ln" x="10" y="10" width="280" height="507" rx="14"/>
     <rect class="ln2" x="18" y="18" width="264" height="491" rx="9"/>
     ${corner}<g transform="translate(300 0) scale(-1 1)">${corner}</g><g transform="translate(0 527) scale(1 -1)">${corner}</g><g transform="translate(300 527) scale(-1 -1)">${corner}</g>
     <circle class="ln" cx="${cx}" cy="${cy}" r="100"/><circle class="ln2" cx="${cx}" cy="${cy}" r="76"/>${ring}
-    <text class="dagaz" x="${cx}" y="${cy+3}" text-anchor="middle" dominant-baseline="central">ᛞ</text>
+    <g class="emb" transform="translate(${cx} ${cy})">${EMBLEMS[key][2]()}</g>
     <path class="ln2" d="M150 62V146M150 380V465M42 263H50M250 263H258"/>
     <path class="fl" d="M150 44l6 8-6 8-6-8zM150 467l6 8-6 8-6-8zM150 150l3 5-3 5-3-5zM150 367l3 5-3 5-3-5z"/>
     ${sp(72,118,7)}${sp(228,118,7)}${sp(72,408,7)}${sp(228,408,7)}${sp(104,78,3.5)}${sp(196,78,3.5)}${sp(104,449,3.5)}${sp(196,449,3.5)}${sp(36,263,4)}${sp(264,263,4)}
   </svg>`;
-})();
+}
 
 let S={id:0,spread:"three",question:"",cards:[],sel:-1};
 let justCast=-1;
@@ -485,16 +597,16 @@ function miniHTML(st){
 }
 
 function renderSpread(){
-  const sp=$("#spread"), def=SPREADS[S.spread];
-  sp.className="spread "+S.spread;
+  const sp=$("#spread"), def=spreadDef(S.spread), P=posOf(S.spread,S.id);
+  sp.className="spread "+def.layout+" n"+S.cards.length;
   $("#spreadTitle").textContent=def.label;
   $("#asked").textContent=S.question?("“"+S.question+"”"):"";
   sp.innerHTML=S.cards.map((st,i)=>{
     const c=DECK[st.c];
-    return `<button type="button" class="slot p${i+1}${i===S.sel?" sel":""}" data-i="${i}" aria-label="${esc(def.pos[i])}: ${st.up?esc(c.name)+(st.rev?", reversed":""):"face down"}">
-      <span class="pos">${def.pos[i]}</span>
+    return `<button type="button" class="slot p${i+1}${i===S.sel?" sel":""}" data-i="${i}" aria-label="${esc(P[i])}: ${st.up?esc(c.name)+(st.rev?", reversed":""):"face down"}">
+      <span class="pos">${P[i]}</span>
       <span class="card${st.up?" up":""}${st.rev?" rev":""}"><span class="flip">
-        <span class="face back">${BACK}</span>
+        <span class="face back">${backSVG(Look.back)}</span>
         <span class="face front">${frontHTML(c)}</span>
       </span></span>
       <span class="mini">${miniHTML(st)}</span>
@@ -506,7 +618,7 @@ function updateSlot(i){
   const st=S.cards[i], c=DECK[st.c];
   el.querySelector(".card").classList.toggle("up",st.up);
   el.querySelector(".mini").innerHTML=miniHTML(st);
-  el.setAttribute("aria-label",`${SPREADS[S.spread].pos[i]}: ${st.up?c.name+(st.rev?", reversed":""):"face down"}`);
+  el.setAttribute("aria-label",`${posOf(S.spread,S.id)[i]}: ${st.up?c.name+(st.rev?", reversed":""):"face down"}`);
 }
 function markSel(){document.querySelectorAll(".slot").forEach(el=>el.classList.toggle("sel",+el.dataset.i===S.sel))}
 
@@ -518,7 +630,7 @@ function renderDetail(){
       <p class="muted">Tap a card to turn it over. Tap a turned card to read it, then cast a rune to narrow what it is telling you.</p>`;
     return;
   }
-  const st=S.cards[S.sel], c=DECK[st.c], pos=SPREADS[S.spread].pos[S.sel];
+  const st=S.cards[S.sel], c=DECK[st.c], pos=posOf(S.spread,S.id)[S.sel];
   let rb;
   if(st.rune){
     const r=runeAt(st.rune.i), merk=st.rune.merk, rd=DR[st.rune.i];
@@ -550,10 +662,10 @@ function shuffleDraw(n){
   return a.slice(0,n);
 }
 function draw(){
-  const spread=document.querySelector('input[name="spread"]:checked').value;
+  const spread=$("#spreadSel").value, id=Date.now();
   const rev=$("#optRev").checked;
-  S={id:Date.now(),spread,question:$("#question").value.trim(),notes:"",
-     cards:shuffleDraw(SPREADS[spread].pos.length).map(i=>({c:i,rev:rev&&rnd(2)===1,up:false,rune:null})),sel:-1};
+  S={id,spread,question:$("#question").value.trim(),notes:"",
+     cards:shuffleDraw(posOf(spread,id).length).map(i=>({c:i,rev:rev&&rnd(2)===1,up:false,rune:null})),sel:-1};
   $("#notes").value="";$("#savedMsg").textContent="";
   renderSpread();renderDetail();
 }
@@ -566,7 +678,7 @@ function castFor(i){
 $("#spread").addEventListener("click",e=>{
   const el=e.target.closest(".slot"); if(!el) return;
   const i=+el.dataset.i, st=S.cards[i], wasUp=st.up;
-  if(!st.up){st.up=true;updateSlot(i);save()}
+  if(!st.up){st.up=true;updateSlot(i);save();Fish.curious(i)}
   S.sel=i; markSel(); renderDetail();
   if(wasUp&&innerWidth<1000) $("#detail").scrollIntoView({behavior:"smooth",block:"start"});
 });
@@ -576,7 +688,7 @@ $("#detail").addEventListener("click",e=>{
 $("#turnAll").addEventListener("click",()=>{
   let delay=0;
   S.cards.forEach((st,i)=>{ if(!st.up){ setTimeout(()=>{st.up=true;updateSlot(i)},delay); delay+=140; } });
-  setTimeout(()=>{ if(S.sel<0&&S.cards.length){S.sel=0;markSel()} renderDetail(); save(); },delay+20);
+  setTimeout(()=>{ if(S.sel<0&&S.cards.length){S.sel=0;markSel()} renderDetail(); save(); Fish.curious(Math.floor(S.cards.length/2)); },delay+20);
 });
 $("#controls").addEventListener("submit",e=>{e.preventDefault();draw()});
 
@@ -612,7 +724,7 @@ function renderJournal(){
       return esc(DECK[c.c].name)+(c.rev?" (rev.)":"")+r;
     }).join(" · ")||"<span class='muted'>No cards turned yet</span>";
     return `<li class="jentry${x.id===S.id?" current":""}" data-id="${x.id}">
-      <div class="jdate"><span>${whenOf(x.id)}</span><span>${SPREADS[x.spread].label}</span></div>
+      <div class="jdate"><span>${whenOf(x.id)}</span><span>${spreadDef(x.spread).label}</span></div>
       <input type="text" class="jq" value="${esc(x.question||"")}" placeholder="Untitled reading" aria-label="Reading title or question">
       <p class="jcards">${cards}</p>
       <textarea class="jn" rows="2" placeholder="Notes" aria-label="Notes">${esc(x.notes||"")}</textarea>
@@ -622,7 +734,7 @@ function renderJournal(){
 }
 function openReading(x){
   S={id:x.id,spread:x.spread,question:x.question||"",notes:x.notes||"",cards:x.cards.map(c=>({...c})),sel:-1};
-  const r=document.getElementById("sp-"+x.spread); if(r) r.checked=true;
+  if(SPREADS[x.spread]){$("#spreadSel").value=x.spread;showSpreadDesc()}
   $("#question").value=S.question; $("#notes").value=S.notes; $("#savedMsg").textContent="";
   renderSpread();renderDetail();
 }
@@ -654,73 +766,262 @@ $("#clearHist").addEventListener("click",e=>{
 $("#notes").addEventListener("input",e=>{S.notes=e.target.value;clearTimeout(save.t);save.t=setTimeout(save,500)});
 $("#question").addEventListener("change",e=>{if(loadH().some(x=>x.id===S.id))updateEntry(S.id,{question:e.target.value.trim()})});
 
-// hearth: a crackling fire made in the browser, off until you turn it on
-const Fire={ctx:null,master:null,on:false,timer:null,pop:null,
-  build(){
+$("#spreadSel").innerHTML=SPREAD_GROUPS.map(([g,ks])=>`<optgroup label="${g}">`+ks.map(k=>`<option value="${k}">${SPREADS[k].label} (${posOf(k,Date.now()).length})</option>`).join("")+`</optgroup>`).join("");
+$("#spreadSel").value=SPREADS[LS.get("rt.spread","three")]?LS.get("rt.spread","three"):"three";
+function showSpreadDesc(){$("#spreadDesc").textContent=spreadDef($("#spreadSel").value).desc}
+showSpreadDesc();
+$("#spreadSel").addEventListener("change",e=>{LS.set("rt.spread",e.target.value);showSpreadDesc()});
+// ambience: hearth, rain and a heartbeat, all made in the browser and silent until turned on
+const Amb={ctx:null,master:null,on:{},bus:{},timers:{},
+  LEVEL:{fire:.9,rain:.75,heart:1},
+  ensure(){
+    if(this.ctx) return true;
     const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
-    const ctx=this.ctx=new AC(), sr=ctx.sampleRate;
-    this.master=ctx.createGain(); this.master.gain.value=0; this.master.connect(ctx.destination);
-    const len=sr*8, b=ctx.createBuffer(1,len,sr), d=b.getChannelData(0); let last=0;
-    for(let i=0;i<len;i++){const w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[i]=last*3.2}
-    const fade=sr*.5; for(let i=0;i<fade;i++){const k=i/fade; d[i]=d[i]*k+d[len-fade+i]*(1-k)}
-    const src=ctx.createBufferSource(); src.buffer=b; src.loop=true; src.loopEnd=(len-fade)/sr;
-    const lp=ctx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=360;
-    const g=ctx.createGain(); g.gain.value=.55; src.connect(lp).connect(g).connect(this.master); src.start();
-    const lfo=ctx.createOscillator(); lfo.frequency.value=.21; const lg=ctx.createGain(); lg.gain.value=.16; lfo.connect(lg).connect(g.gain); lfo.start();
-    const hb=ctx.createBuffer(1,sr*3,sr), hd=hb.getChannelData(0); for(let i=0;i<hd.length;i++) hd[i]=Math.random()*2-1;
-    const hs=ctx.createBufferSource(); hs.buffer=hb; hs.loop=true;
-    const bp=ctx.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=2400; bp.Q.value=.5;
-    const hg=ctx.createGain(); hg.gain.value=.022; hs.connect(bp).connect(hg).connect(this.master); hs.start();
-    const pl=Math.floor(sr*.035), pb=ctx.createBuffer(1,pl,sr), pd=pb.getChannelData(0);
-    for(let i=0;i<pl;i++) pd[i]=(Math.random()*2-1)*Math.pow(1-i/pl,7);
-    this.pop=pb; return true;
+    this.ctx=new AC(); this.master=this.ctx.createGain(); this.master.gain.value=+$("#ambVol").value/100; this.master.connect(this.ctx.destination); return true;
+  },
+  noise(sec,brown){
+    const c=this.ctx,sr=c.sampleRate,len=Math.floor(sr*sec),b=c.createBuffer(1,len,sr),d=b.getChannelData(0);let last=0;
+    for(let i=0;i<len;i++){const w=Math.random()*2-1; if(brown){last=(last+0.02*w)/1.02;d[i]=last*3.2}else d[i]=w}
+    const fade=Math.floor(sr*.4); for(let i=0;i<fade;i++){const k=i/fade; d[i]=d[i]*k+d[len-fade+i]*(1-k)}
+    return [b,(len-fade)/sr];
+  },
+  loopSrc(buf,end,chain){const s=this.ctx.createBufferSource();s.buffer=buf;s.loop=true;s.loopEnd=end;let n=s;chain.forEach(x=>{n.connect(x);n=x});s.start();return s},
+  filt(type,f,q){const x=this.ctx.createBiquadFilter();x.type=type;x.frequency.value=f;if(q)x.Q.value=q;return x},
+  gain(v){const g=this.ctx.createGain();g.gain.value=v;return g},
+  getBus(name){
+    if(this.bus[name]) return this.bus[name];
+    const c=this.ctx, out=this.gain(0); out.connect(this.master); this.bus[name]=out;
+    if(name==="fire"){
+      const [b,e]=this.noise(8,true); const g=this.gain(.55);
+      this.loopSrc(b,e,[this.filt("lowpass",360),g,out]);
+      const lfo=c.createOscillator(); lfo.frequency.value=.21; const lg=this.gain(.16); lfo.connect(lg).connect(g.gain); lfo.start();
+      const [h,he]=this.noise(3); this.loopSrc(h,he,[this.filt("bandpass",2400,.5),this.gain(.022),out]);
+      const pl=Math.floor(c.sampleRate*.035), pb=c.createBuffer(1,pl,c.sampleRate), pd=pb.getChannelData(0);
+      for(let i=0;i<pl;i++) pd[i]=(Math.random()*2-1)*Math.pow(1-i/pl,7);
+      this.pop=pb;
+    }
+    if(name==="rain"){
+      const [a,ae]=this.noise(5); this.loopSrc(a,ae,[this.filt("highpass",500),this.filt("lowpass",5200),this.gain(.2),out]);
+      const [b,be]=this.noise(6,true); this.loopSrc(b,be,[this.filt("lowpass",900),this.gain(.5),out]);
+      const dl=Math.floor(c.sampleRate*.02), db=c.createBuffer(1,dl,c.sampleRate), dd=db.getChannelData(0);
+      for(let i=0;i<dl;i++) dd[i]=(Math.random()*2-1)*Math.pow(1-i/dl,5);
+      this.drop=db;
+    }
+    return out;
   },
   crack(){
-    const ctx=this.ctx, s=ctx.createBufferSource(); s.buffer=this.pop; s.playbackRate.value=.35+Math.random()*1.7;
-    const f=ctx.createBiquadFilter(); f.type="highpass"; f.frequency.value=700+Math.random()*3200;
-    const g=ctx.createGain(); g.gain.value=(.12+Math.random()*.55)*(Math.random()<.07?2.2:1);
-    s.connect(f).connect(g).connect(this.master); s.start();
+    const c=this.ctx,s=c.createBufferSource(); s.buffer=this.pop; s.playbackRate.value=.35+Math.random()*1.7;
+    s.connect(this.filt("highpass",700+Math.random()*3200)).connect(this.gain((.12+Math.random()*.55)*(Math.random()<.07?2.2:1))).connect(this.bus.fire); s.start();
   },
-  loop(){
-    clearTimeout(this.timer); if(!this.on) return;
-    this.crack();
-    if(Math.random()<.3){const n=1+rnd(4); for(let k=0;k<n;k++) setTimeout(()=>{if(this.on)this.crack()},15+Math.random()*90)}
-    this.timer=setTimeout(()=>this.loop(),60+Math.random()*(Math.random()<.2?900:280));
+  drip(){
+    const c=this.ctx,s=c.createBufferSource(); s.buffer=this.drop; s.playbackRate.value=.6+Math.random()*1.2;
+    s.connect(this.filt("bandpass",1800+Math.random()*4500,1.2)).connect(this.gain(.08+Math.random()*.3)).connect(this.bus.rain); s.start();
   },
-  vol(){ if(this.master) this.master.gain.setTargetAtTime(this.on?(+$("#fireVol").value/100)*.9:0,this.ctx.currentTime,.25) },
-  start(){ if(!this.ctx&&!this.build()) return false; this.ctx.resume(); this.on=true; this.vol(); this.loop(); return true },
-  stop(){ this.on=false; clearTimeout(this.timer); this.vol(); setTimeout(()=>{if(!this.on&&this.ctx)this.ctx.suspend()},1200) }
+  thump(when,strength){
+    const c=this.ctx,o=c.createOscillator(),g=c.createGain();
+    o.type="sine"; o.frequency.setValueAtTime(78,when); o.frequency.exponentialRampToValueAtTime(38,when+.16);
+    g.gain.setValueAtTime(0.0001,when); g.gain.exponentialRampToValueAtTime(strength,when+.018); g.gain.exponentialRampToValueAtTime(0.0001,when+.2);
+    o.connect(this.filt("lowpass",160)).connect(g).connect(this.bus.heart); o.start(when); o.stop(when+.25);
+  },
+  beat(){ const t=this.ctx.currentTime+.02; this.thump(t,.9); this.thump(t+.3,.6); heartPulse(); },
+  loop(name){
+    clearTimeout(this.timers[name]); if(!this.on[name]) return;
+    let next;
+    if(name==="fire"){ this.crack(); if(Math.random()<.3){const n=1+rnd(4);for(let k=0;k<n;k++)setTimeout(()=>{if(this.on.fire)this.crack()},15+Math.random()*90)} next=60+Math.random()*(Math.random()<.2?900:280); }
+    if(name==="rain"){ this.drip(); next=12+Math.random()*90; }
+    if(name==="heart"){ this.beat(); next=60000/54; }
+    this.timers[name]=setTimeout(()=>this.loop(name),next);
+  },
+  set(name,on){
+    if(on&&!this.ensure()) return false;
+    if(!this.ctx) return false;
+    if(on) this.ctx.resume();
+    const b=this.getBus(name); this.on[name]=on;
+    b.gain.setTargetAtTime(on?this.LEVEL[name]:0,this.ctx.currentTime,.3);
+    if(on) this.loop(name); else clearTimeout(this.timers[name]);
+    if(!Object.values(this.on).some(Boolean)) setTimeout(()=>{if(this.ctx&&!Object.values(this.on).some(Boolean))this.ctx.suspend()},1500);
+    return on;
+  },
+  vol(){ if(this.master) this.master.gain.setTargetAtTime(+$("#ambVol").value/100,this.ctx.currentTime,.2) }
 };
-$("#fireVol").value=LS.get("rt.fireVol",55);
-$("#fireBtn").addEventListener("click",()=>{
-  const b=$("#fireBtn");
-  if(Fire.on){Fire.stop();b.setAttribute("aria-pressed","false");$("#fireLabel").textContent="Hearth off"}
-  else if(Fire.start()){b.setAttribute("aria-pressed","true");$("#fireLabel").textContent="Hearth on"}
-});
-$("#fireVol").addEventListener("input",e=>{LS.set("rt.fireVol",+e.target.value);Fire.vol()});
-window.__rtPause=()=>{if(Fire.on)$("#fireBtn").click()};
+document.querySelectorAll(".amb").forEach(b=>b.addEventListener("click",()=>{
+  const name=b.dataset.amb, on=Amb.set(name,!Amb.on[name]);
+  b.setAttribute("aria-pressed",on?"true":"false");
+  if(name==="fire") $("#hearthGlow").hidden=!on;
+}));
+$("#ambVol").value=LS.get("rt.ambVol",55);
+$("#ambVol").addEventListener("input",e=>{LS.set("rt.ambVol",+e.target.value);Amb.vol()});
+window.__rtPause=()=>{document.querySelectorAll('.amb[aria-pressed="true"]').forEach(b=>b.click())};
+function heartPulse(){const s=$(".sigil");s.classList.remove("beat");void s.offsetWidth;s.classList.add("beat")}
 
-// the sky
-(function(){
+// look and feel: theme, card back, card face, fish
+const THEMES={violet:"Violet night",rose:"Rose quartz",ocean:"Deep ocean",emerald:"Emerald grove",blood:"Blood moon",obsidian:"Obsidian silver",gold:"Golden dawn"};
+const FACES={burnt:"Burnt parchment",clean:"Clean print",holo:"Holographic",rose:"Rose quartz shine"};
+const fill=(sel,obj,val,groups)=>{
+  const el=$(sel);
+  if(groups){el.innerHTML=groups.map(g=>`<optgroup label="${g}">`+Object.entries(obj).filter(([k,v])=>v[1]===g).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("")+`</optgroup>`).join("")}
+  else el.innerHTML=Object.entries(obj).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+  el.value=val;
+};
+fill("#themeSel",THEMES,Look.theme); fill("#faceSel",FACES,Look.face); fill("#backSel",EMBLEMS,Look.back,["Runes","Sacred geometry"]);
+$("#fishOpt").checked=Look.fish;
+$("#themeSel").addEventListener("change",e=>{Look.theme=e.target.value;LS.set("rt.theme",Look.theme);applyLook();Sky.tint()});
+$("#faceSel").addEventListener("change",e=>{Look.face=e.target.value;LS.set("rt.face",Look.face);applyLook();renderSpread();renderDetail()});
+$("#backSel").addEventListener("change",e=>{Look.back=e.target.value;LS.set("rt.back",Look.back);document.querySelectorAll(".face.back").forEach(el=>el.innerHTML=backSVG(Look.back))});
+$("#fishOpt").addEventListener("change",e=>{Look.fish=e.target.checked;LS.set("rt.fish",Look.fish);Fish.toggle(Look.fish)});
+document.addEventListener("click",e=>{const d=$("#customize");if(d.open&&!d.contains(e.target))d.open=false});
+
+// the sky: glowing stars, embers when the hearth burns, rain when it rains
+const Sky=(function(){
   const c=$("#sky"), x=c.getContext("2d"), still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let st=[],W=0,H=0;
+  let st=[],W=0,H=0,col="232,228,246",embers=[],drops=[];
+  const sprite=document.createElement("canvas"); sprite.width=sprite.height=64;
+  function tint(){
+    col=(getComputedStyle(document.documentElement).getPropertyValue("--star").trim()||"232,228,246");
+    const g=sprite.getContext("2d"); g.clearRect(0,0,64,64);
+    const rg=g.createRadialGradient(32,32,0,32,32,32);
+    rg.addColorStop(0,"rgba(255,255,255,1)"); rg.addColorStop(.12,`rgba(${col},.95)`); rg.addColorStop(.35,`rgba(${col},.32)`); rg.addColorStop(1,`rgba(${col},0)`);
+    g.fillStyle=rg; g.fillRect(0,0,64,64);
+  }
   function size(){
     const dpr=Math.min(2,window.devicePixelRatio||1); W=innerWidth; H=innerHeight;
     c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
-    const n=Math.round(W*H/4800); st=[];
-    for(let i=0;i<n;i++){const big=Math.random()<.07;st.push({x:Math.random()*W,y:Math.random()*H,r:big?1.1+Math.random()*1.1:.25+Math.random()*.85,a:.25+Math.random()*.6,p:Math.random()*6.283,s:.3+Math.random()*1.5,warm:Math.random()<.14})}
+    const n=Math.round(W*H/4200); st=[];
+    for(let i=0;i<n;i++){const k=Math.random();st.push({x:Math.random()*W,y:Math.random()*H,r:k<.06?2.2+Math.random()*1.6:k<.25?1+Math.random()*.9:.35+Math.random()*.6,a:.45+Math.random()*.55,p:Math.random()*6.283,s:.3+Math.random()*1.6,warm:Math.random()<.12})}
   }
   function frame(t){
     x.clearRect(0,0,W,H);
+    x.globalCompositeOperation="lighter";
     for(const s of st){
-      const tw=still?1:.6+.4*Math.sin(t/1000*s.s+s.p);
-      x.globalAlpha=s.a*tw; x.fillStyle=s.warm?"#f0dcae":"#e8e4f6";
-      x.beginPath(); x.arc(s.x,s.y,s.r,0,6.283); x.fill();
-      if(s.r>1.3){x.globalAlpha*=.3; x.fillRect(s.x-s.r*3.5,s.y-.3,s.r*7,.6); x.fillRect(s.x-.3,s.y-s.r*3.5,.6,s.r*7)}
+      const tw=still?1:.55+.45*Math.sin(t/1000*s.s+s.p);
+      const a=s.a*tw, halo=s.r*(s.r>2?9:6);
+      x.globalAlpha=a*(s.r>2?.95:.7); x.drawImage(sprite,s.x-halo/2,s.y-halo/2,halo,halo);
+      x.globalAlpha=Math.min(1,a+.2); x.fillStyle=s.warm?"#fff0cc":"#ffffff"; x.beginPath(); x.arc(s.x,s.y,s.r*.55,0,6.283); x.fill();
+      if(s.r>2){x.globalAlpha=a*.55; x.fillStyle=`rgb(${col})`; const L=s.r*(7+3*tw); x.fillRect(s.x-L,s.y-.5,L*2,1); x.fillRect(s.x-.5,s.y-L,1,L*2)}
     }
+    if(Amb.on.fire&&!still){
+      if(Math.random()<.5) embers.push({x:Math.random()*W,y:H+4,vx:(Math.random()-.5)*.4,vy:-(.5+Math.random()*1.3),l:1,r:.8+Math.random()*1.8});
+    }
+    for(let i=embers.length-1;i>=0;i--){const e=embers[i];e.x+=e.vx+Math.sin((t/700)+i)*.25;e.y+=e.vy;e.l-=.004;if(e.l<=0||e.y<H*.35){embers.splice(i,1);continue}
+      x.globalAlpha=e.l*.9; x.fillStyle="rgb(255,150,60)"; x.beginPath(); x.arc(e.x,e.y,e.r,0,6.283); x.fill();
+      x.globalAlpha=e.l*.3; x.drawImage(sprite,e.x-e.r*5,e.y-e.r*5,e.r*10,e.r*10);}
+    x.globalCompositeOperation="source-over";
+    if(Amb.on.rain&&!still){
+      while(drops.length<Math.round(W/6)) drops.push({x:Math.random()*W*1.2,y:Math.random()*-H,v:9+Math.random()*7,l:10+Math.random()*16});
+      x.strokeStyle=`rgba(${col},.28)`; x.lineWidth=1; x.beginPath();
+      for(const d of drops){d.y+=d.v;d.x-=d.v*.18;if(d.y>H){d.y=-20-Math.random()*H*.5;d.x=Math.random()*W*1.2}x.moveTo(d.x,d.y);x.lineTo(d.x+d.l*.18,d.y-d.l)}
+      x.stroke();
+    } else if(drops.length) drops=[];
+    x.globalAlpha=1;
     if(!still) requestAnimationFrame(frame);
   }
-  size(); addEventListener("resize",()=>{size(); if(still) frame(0)}); requestAnimationFrame(frame);
+  tint(); size(); addEventListener("resize",()=>{size(); if(still) frame(0)}); requestAnimationFrame(frame);
+  return {tint:()=>{tint(); if(still) frame(0)}};
+})();
+
+// two betta fish, one yin and one yang, curious about the cards
+const Fish=(function(){
+  const cv=$("#fish"), fc=cv.getContext("2d"), still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W=0,H=0,dpr=1,on=Look.fish,last=0,raf=0;
+  const SPECS=[
+    {yin:false, body:["#fdfbff","#e2dcff","#a9b8f0"], fins:["245,243,255","200,190,255","150,215,255"], glow:"rgba(225,232,255,.95)", rim:"rgba(255,255,255,.7)", ray:"rgba(255,255,255,.2)", eye:"rgba(40,30,90,.9)", dot:"rgba(20,14,40,.85)", mote:"235,240,255"},
+    {yin:true, body:["#2e2458","#160f30","#07040f"], fins:["70,48,150","38,22,92","125,95,230"], glow:"rgba(165,140,255,.9)", rim:"rgba(195,178,255,.6)", ray:"rgba(190,170,255,.16)", eye:"rgba(235,228,255,.95)", dot:"rgba(245,240,255,.95)", mote:"185,165,255"}
+  ];
+  const fish=SPECS.map((f,i)=>Object.assign({},f,{x:0,y:0,vx:0,vy:0,ang:0,swim:i*Math.PI,mode:"wander",tx:0,ty:0,until:0,look:null,side:i?1:-1}));
+  const motes=[];
+  function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr}
+  function scale(){return Math.max(.45,Math.min(.85,Math.min(W,H)/1000))}
+  function wanderTarget(f){const r=$("#spread").getBoundingClientRect();if(Math.random()<.6&&r.bottom>60&&r.top<H-60){f.tx=Math.max(40,Math.min(W-40,r.left-60+Math.random()*(r.width+120)));f.ty=Math.max(40,Math.min(H-40,r.top-40+Math.random()*(r.height+80)))}else{f.tx=W*(.06+Math.random()*.88);f.ty=H*(.1+Math.random()*.8)}f.mode="wander";f.until=performance.now()+6000+Math.random()*6000;f.look=null}
+  function visibleSlots(){return [...document.querySelectorAll(".slot .card")].map(el=>el.getBoundingClientRect()).filter(r=>r.bottom>40&&r.top<H-40&&r.right>0&&r.left<W)}
+  function visit(f,rect){
+    const s=scale(), off=rect.width/2+100*s;
+    f.mode="visit"; f.look=rect; f.tx=rect.left+rect.width/2+f.side*off; f.ty=rect.top+rect.height*(f.yin?.62:.38);
+    f.tx=Math.max(30,Math.min(W-30,f.tx)); f.until=performance.now()+9000;
+  }
+  function curious(i){ // both fish come to look at a card
+    if(!on) return; const el=document.querySelector(`.slot[data-i="${i}"] .card`); if(!el) return;
+    const r=el.getBoundingClientRect(); fish.forEach(f=>visit(f,r));
+  }
+  function smoothPath(pts){fc.lineTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length-1;i++){const mx=(pts[i][0]+pts[i+1][0])/2,my=(pts[i][1]+pts[i+1][1])/2;fc.quadraticCurveTo(pts[i][0],pts[i][1],mx,my)}const l=pts[pts.length-1];fc.lineTo(l[0],l[1])}
+  function draw(f,t){
+    const s=scale()*dpr, sw=f.swim, fa=f.yin?1:.7;
+    fc.save(); fc.translate(f.x*dpr,f.y*dpr); fc.rotate(f.ang);
+    if(Math.cos(f.ang)<0) fc.scale(s,-s); else fc.scale(s,s);
+    const root=-24,spread=1.4,len=92,N=44,edge=[];
+    for(let i=0;i<=N;i++){const th=-spread+2*spread*i/N;const r=len*(1+.2*Math.pow(Math.abs(th)/spread,2))*(.95+.05*Math.sin(th*4+sw*1.3));const bend=Math.pow(r/len,2)*16*Math.sin(sw-.6);edge.push([root-r*Math.cos(th)*.95,r*Math.sin(th)*.95+bend])}
+    fc.shadowColor=f.glow; fc.shadowBlur=26*dpr;
+    let g=fc.createRadialGradient(root,0,2,root,0,len*1.25);
+    g.addColorStop(0,`rgba(${f.fins[0]},${.8*fa})`); g.addColorStop(.5,`rgba(${f.fins[1]},${.45*fa})`); g.addColorStop(1,`rgba(${f.fins[2]},0.02)`);
+    fc.fillStyle=g; fc.beginPath(); fc.moveTo(root,-7); smoothPath(edge); fc.lineTo(root,7); fc.closePath(); fc.fill();
+    fc.shadowBlur=0;
+    for(let i=0;i<=N;i++){const [ex,ey]=edge[i];fc.strokeStyle=`rgba(${f.fins[i%3]},${f.yin?.28:.32})`;fc.lineWidth=.7;fc.beginPath();fc.moveTo(root,(i/N-.5)*10);fc.quadraticCurveTo((root+ex)/2,ey*.45+6*Math.sin(sw+i*.3),ex,ey);fc.stroke()}
+    fc.strokeStyle=f.rim; fc.lineWidth=1.1; fc.beginPath(); fc.moveTo(edge[0][0],edge[0][1]); smoothPath(edge); fc.stroke();
+    const fin=(pts,strands)=>{
+      fc.shadowBlur=16*dpr; const gg=fc.createLinearGradient(16,0,-50,0);
+      gg.addColorStop(0,`rgba(${f.fins[0]},${.75*fa})`); gg.addColorStop(1,`rgba(${f.fins[2]},${.15*fa})`);
+      fc.fillStyle=gg; fc.beginPath(); fc.moveTo(pts[0][0],pts[0][1]);
+      fc.bezierCurveTo(pts[1][0],pts[1][1],pts[2][0],pts[2][1],pts[3][0],pts[3][1]);
+      fc.bezierCurveTo(pts[4][0],pts[4][1],pts[5][0],pts[5][1],pts[6][0],pts[6][1]); fc.closePath(); fc.fill();
+      fc.shadowBlur=0; fc.strokeStyle=f.ray; fc.lineWidth=.7;
+      for(let i=0;i<strands;i++){const k=i/(strands-1);fc.beginPath();fc.moveTo(pts[0][0]+(pts[6][0]-pts[0][0])*k,pts[0][1]+(pts[6][1]-pts[0][1])*k);fc.lineTo(pts[3][0]+(k-.5)*14,pts[3][1]*(.75+.25*k));fc.stroke()}
+      fc.strokeStyle=f.rim; fc.lineWidth=.9; fc.beginPath(); fc.moveTo(pts[0][0],pts[0][1]); fc.bezierCurveTo(pts[1][0],pts[1][1],pts[2][0],pts[2][1],pts[3][0],pts[3][1]); fc.stroke();
+    };
+    fin([[18,-8],[10,-36],[-14,-54+6*Math.sin(sw)],[-42,-52+8*Math.sin(sw+.7)],[-54,-44],[-46,-24],[-26,-9]],8);
+    fin([[14,8],[4,32],[-24,54+6*Math.sin(sw+1.2)],[-52,54+8*Math.sin(sw+1.8)],[-58,40],[-44,20],[-26,9]],8);
+    fc.strokeStyle=`rgba(${f.fins[2]},${.55*fa+.2})`; fc.lineWidth=1.1;
+    for(const k of [0,1]){fc.beginPath();fc.moveTo(14-k*3,9);fc.quadraticCurveTo(4-k*4,26+4*Math.sin(sw+k),-10-k*6,34+6*Math.sin(sw*1.3+k));fc.stroke()}
+    fc.shadowBlur=20*dpr;
+    const bg=fc.createLinearGradient(36,-6,-26,6); bg.addColorStop(0,f.body[0]); bg.addColorStop(.55,f.body[1]); bg.addColorStop(1,f.body[2]);
+    fc.fillStyle=bg; fc.beginPath(); fc.moveTo(36,0);
+    fc.bezierCurveTo(34,-9,18,-12,2,-11); fc.bezierCurveTo(-14,-10,-22,-7,-26,0);
+    fc.bezierCurveTo(-22,7,-14,10,2,11); fc.bezierCurveTo(18,12,34,9,36,0); fc.closePath(); fc.fill();
+    fc.shadowBlur=0; fc.strokeStyle=f.rim; fc.lineWidth=1; fc.stroke();
+    fc.strokeStyle=f.yin?"rgba(190,170,255,.18)":"rgba(150,160,230,.22)"; fc.lineWidth=.6;
+    for(let i=0;i<5;i++){fc.beginPath();fc.arc(14-i*8,0,7,-1.1,1.1);fc.stroke()}
+    fc.fillStyle=`rgba(${f.fins[2]},${f.yin?.6:.45})`; fc.beginPath(); fc.ellipse(16,5,8,3.2,.6+.45*Math.sin(sw*2.3),0,6.29); fc.fill();
+    fc.fillStyle=f.dot; fc.beginPath(); fc.arc(-4,-1,3,0,6.29); fc.fill();
+    fc.fillStyle=f.eye; fc.beginPath(); fc.arc(28,-2.5,2,0,6.29); fc.fill();
+    if(f.yin){for(let i=0;i<14;i++){const px=-40-(i%7)*9+5*Math.sin(t*.7+i),py=(i<7?-1:1)*(10+26*Math.abs(Math.sin(i*2.3)));fc.globalAlpha=.35+.4*Math.sin(t*3+i*1.7);fc.fillStyle="rgba(235,228,255,.9)";fc.beginPath();fc.arc(px,py,.9,0,6.29);fc.fill()}fc.globalAlpha=1}
+    fc.restore();
+    if(Math.random()<.25) motes.push({x:f.x-Math.cos(f.ang)*70*scale(),y:f.y-Math.sin(f.ang)*70*scale(),vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35-.08,life:1,col:f.mote,r:.6+Math.random()*1.4});
+  }
+  function step(now){
+    raf=0; if(!on) return;
+    const dt=Math.min(.05,(now-last)/1000||0); last=now; const t=now/1000;
+    fish.forEach((f,i)=>{
+      const other=fish[1-i];
+      if(now>f.until){
+        if(f.mode==="visit"||Math.random()<.45){wanderTarget(f)}
+        else{const sl=visibleSlots(); if(sl.length) visit(f,sl[rnd(sl.length)]); else wanderTarget(f)}
+      }
+      const dx=f.tx-f.x, dy=f.ty-f.y, dist=Math.hypot(dx,dy);
+      const maxV=(f.mode==="visit"?110:70)*(W/1200+.4), arrive=160;
+      const want=dist<arrive?maxV*dist/arrive:maxV;
+      let ax=(dist?dx/dist*want:0)-f.vx, ay=(dist?dy/dist*want:0)-f.vy;
+      const ox=f.x-other.x, oy=f.y-other.y, od=Math.hypot(ox,oy)||1;   // keep a little apart
+      if(od<140){ax+=ox/od*120;ay+=oy/od*120}
+      f.vx+=ax*dt*1.6; f.vy+=ay*dt*1.6;
+      f.x+=f.vx*dt; f.y+=f.vy*dt;
+      const sp=Math.hypot(f.vx,f.vy);
+      let goal=Math.atan2(f.vy,f.vx);
+      if(f.mode==="visit"&&f.look&&dist<60){const cx=f.look.left+f.look.width/2,cy=f.look.top+f.look.height/2;goal=Math.atan2(cy-f.y,cx-f.x);f.y+=Math.sin(t*1.7+i)*.25}
+      let da=goal-f.ang; while(da>Math.PI)da-=2*Math.PI; while(da<-Math.PI)da+=2*Math.PI;
+      f.ang+=da*Math.min(1,dt*(sp>20?3:1.6));
+      f.swim+=dt*(2.2+sp/40);
+    });
+    fc.clearRect(0,0,cv.width,cv.height);
+    fc.globalCompositeOperation="lighter";
+    for(let i=motes.length-1;i>=0;i--){const p=motes[i];p.x+=p.vx;p.y+=p.vy;p.life-=.006;if(p.life<=0){motes.splice(i,1);continue}fc.fillStyle=`rgba(${p.col},${p.life*.7})`;fc.beginPath();fc.arc(p.x*dpr,p.y*dpr,p.r*dpr,0,6.29);fc.fill()}
+    if(motes.length>260) motes.splice(0,motes.length-260);
+    fc.globalCompositeOperation="source-over";
+    fish.forEach(f=>draw(f,t));
+    if(!still) raf=requestAnimationFrame(step);
+  }
+  function toggle(v){on=v; cv.hidden=!on; if(on){last=performance.now(); if(!raf) raf=requestAnimationFrame(step)} else fc.clearRect(0,0,cv.width,cv.height)}
+  size(); addEventListener("resize",size);
+  fish.forEach((f,i)=>{f.x=W*(i?.85:.15);f.y=H*(i?.7:.3);wanderTarget(f)});
+  toggle(on); if(still&&on) step(performance.now());
+  return {toggle,curious};
 })();
 
 draw();
